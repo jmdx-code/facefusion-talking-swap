@@ -192,13 +192,17 @@ def detect_execution_devices() -> List[ExecutionDevice]:
 	return execution_devices
 
 
-def create_value_and_unit(text : str) -> Optional[ValueAndUnit]:
-	if ' ' in text:
-		value, unit = text.split()
-
-		return\
-		{
-			'value': int(value),
-			'unit': str(unit)
-		}
+def create_value_and_unit(text : Optional[str]) -> Optional[ValueAndUnit]:
+	if text:
+		parts = text.split()
+		if len(parts) == 2:
+			value, unit = parts
+			try:
+				return\
+				{
+					'value': int(float(value)),
+					'unit': unit
+				}
+			except (ValueError, OverflowError):
+				pass
 	return None
